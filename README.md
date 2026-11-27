@@ -21,6 +21,12 @@ whether one gets pulled in.
 | [`split-into-issues`](skills/split-into-issues) | Breaks work too big for one PR into a parent issue and ordered child issues, linked as sub-issues with native blocked-by links, so an agent can work the chain without stopping. |
 | [`delete-unused-branches`](skills/delete-unused-branches) | Deletes local branches already merged into the default branch, including squash- and rebase-merges that `git branch --merged` misses. |
 
+### Sites
+
+| Skill | What it does |
+| --- | --- |
+| [`add-repo-with-site`](skills/add-repo-with-site) | Interviews me about a new site (audience, devices, data, sign-in), builds it in React + TypeScript (with a C# minimal API if needed), tests and reviews it, then creates the GitHub repo and puts it live on GitHub Pages at a ryangano.com subdomain, with real-path routing and light/dark mode. Can also list it on ryangano.com. |
+
 ### Software factory — [`software-factory-skills/`](software-factory-skills)
 
 `software-factory` runs one task through an isolated build, an adversarial
