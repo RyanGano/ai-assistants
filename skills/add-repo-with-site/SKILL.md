@@ -21,6 +21,8 @@ Every rule here holds unless the user says otherwise for this site:
 5. **Address**: `<subdomain>.ryangano.com`. Always ask for the subdomain.
 6. **ryangano.com**: always ask whether to list the site there.
 7. **Theme**: light and dark mode, following the device setting.
+8. **Update notice**: a page left open shows a Refresh button once a newer build is deployed.
+   See [`references/frontend.md`](references/frontend.md), "Update notice".
 
 ## 1. Interview
 
@@ -69,6 +71,8 @@ Commit in small steps on `main` as you go, before the repo exists on GitHub.
   - Both color schemes (`resize_window` `colorScheme` `light` and `dark`), with readable contrast.
   - A deep link loads on a cold start, and Back/Forward work.
   - The main task from the brief can be completed start to finish.
+  - The update notice: with the page open, overwrite `dist/version.json` with a different
+    `build`, reload, dispatch `visibilitychange`, and the Refresh banner shows.
   - The console has no errors.
 
 **Done when** every check above passed on the production build, with a screenshot of the main

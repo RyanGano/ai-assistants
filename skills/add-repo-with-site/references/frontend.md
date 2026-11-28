@@ -54,6 +54,26 @@ The site is served from the root of its own domain, so `base: '/'` in `vite.conf
 - Accessibility: semantic elements, labelled controls, a visible focus outline, and support for
   `prefers-reduced-motion`.
 
+## Update notice
+
+Every site tells a page left open that a newer version is out and offers a **Refresh** button.
+Copy the working version from `RyanGano/push-n-pull-trivia`: `web/scripts/buildStamp.ts` (and
+its test), `web/src/useUpdateAvailable.ts`, `web/src/components/UpdateBanner.tsx` (and its
+test), the `buildVersion` plugin and `define` in `web/vite.config.ts`, and `web/src/build.d.ts`.
+
+- **Stamp.** At build time, hash the app's inputs (`index.html`, the lockfile, `public/`, `src/`
+  minus tests, `vite.config.ts`, the `VITE_*` values). Never the clock: a re-run deploy of the
+  same code must not ask anyone to refresh. Bake it in with `define: { __BUILD_ID__ }` and emit
+  it as `version.json` beside the bundle. Dev gets `'dev'` and never checks. Tests
+  (`mode === 'test'`) get `'test'` so the banner can be tested.
+- **Check.** Fetch `/version.json` with `cache: 'no-store'` and a `?t=` buster (Pages caches it
+  for 10 minutes) every 10 minutes and on `visibilitychange`, at most once a minute, only while
+  the page is visible. Once stale, stay stale: a failed check never hides the button again.
+- **Show.** A sticky `role="status"` banner at the top with a Refresh button that calls
+  `location.reload()`. Use a banner, not a dialog, unless the brief says an old build must not
+  keep running. Make sure a reload mid-task loses nothing the visitor would mind losing.
+- The CSP needs nothing extra: `connect-src 'self'` covers `version.json`.
+
 ## Configuration in the bundle
 
 Anything given to Vite (`VITE_*`) is public. API URLs and public client IDs go in GitHub
